@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "purpose": "Official API smoke and one AD1 joint-baseline diagnostic; no parameter search, method ranking or FDR claim",
+  "package": "mcRigor", "package_version": "1.0",
+  "source_commit": "c70cd6f8a0beeaabec76e49abdaff814ab531efa",
+  "seed": 142,
+  "detect_kwargs": {"assay_type": "RNA", "aggregate_method": "mean", "Nrep": 50, "gene_filter": 0.1, "feature_use": 2000, "cor_method": "pearson", "prePro": true, "test_cutoff": 0.01, "thre_smooth": true, "thre_bw": 0.16666666666666666, "draw": false, "check_purity": true, "step_save": true},
+  "example": {"object": "system.file('extdata','syn.rds',package='mcRigor')", "membership": "system.file('extdata','seacells_cell_membership_rna_syn.csv',package='mcRigor')", "partition_column": "50", "tgamma": "50", "fields": null},
+  "ad1": {"donor": "AD1", "n_cells": 5577, "n_genes": 33538, "input": "../pilot_mc2/inputs/AD1/full_gene_raw_input.h5ad", "tgamma": "1", "fields": ["cell_type"], "pur_metric": "cell_type_purity", "candidates": [{"candidate_id": 1, "method": "MC2", "attempt": "attempt04", "native_index_base": 0}, {"candidate_id": 2, "method": "SuperCell", "attempt": "attempt01", "native_index_base": 1}], "unassigned_mapping": "MC2 native -1 becomes NA, never a metacell", "candidate_ids_are_graining_values": false, "gene_axis": "all original 33538 genes; no new gene/cell exclusions", "reference_provenance": "source-delivered Siletti-like cell_type annotation; not established as original-author or biological truth"},
+  "summary": {"weight": 0.5, "DubRate": "sum sizes of native dubious MCs / sum sizes of native trustworthy and dubious MCs within each candidate", "ZeroRate": "unweighted mean of official per-metacell ZeroRate on the entire evaluation gene axis", "Score": "1 - 0.5*DubRate - 0.5*ZeroRate; direct public formula, no smoothing across candidate IDs", "coverage_denominator": "all 5577 input cells", "status_policy": "native labels retained; singleton, nonfinite statistics and zero-feature audit flags reported separately, without new size thresholds or automatic removals"},
+  "limitations": ["The two candidate partitions have different actual size distributions and assignment coverage.", "tgamma selects only the returned target metacell object/mc_res; TabMC contains all supplied candidates and their pooled null information.", "The official example smoke does not validate AD biology or false-discovery calibration.", "No OCA release or automatic quality filtering follows this diagnostic."],
+  "eligible_for_oca": false
+}

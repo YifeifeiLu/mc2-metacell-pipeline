@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "purpose": "Base (official-default) MC2 configuration; the depth rule in pipeline/workflow/mc2_depth_policy.py derives the per-group configuration from it.",
+  "study": "synthetic_demo",
+  "package": "metacells",
+  "package_version": "0.9.5",
+  "source_commit": "5139dabe2538d5b13104779e0a5c2ef27d56006a",
+  "baseline_id": "official_default_48cells_80000umis_seed42",
+  "counts_input": "X",
+  "preprocessing": {
+    "official_function": "metacells.pl.exclude_genes then metacells.pl.extract_clean_data",
+    "exclude_genes_kwargs": {
+      "bursty_max_sampled_cells": null,
+      "properly_sampled_min_gene_total": 1,
+      "excluded_gene_patterns": [
+        "MT-.*"
+      ],
+      "random_seed": 42
+    },
+    "cell_filters": "none within complete admitted sample; no cell-type preselection",
+    "lateral_genes": [],
+    "noisy_genes": [],
+    "additional_blacklists": [],
+    "feature_genes": "native per-pile selection; no global HVG override; no annotation constraints",
+    "cell_umis": "official default None: sum across clean construction genes; full-gene counts retained separately"
+  },
+  "construction_kwargs": {
+    "target_metacell_size": 48,
+    "target_metacell_umis": 80000,
+    "min_metacell_size": 12,
+    "must_complete_cover": false,
+    "quick_and_dirty": false,
+    "random_seed": 42
+  },
+  "collection_kwargs": {
+    "metacell_geo_mean": true,
+    "random_seed": 42
+  },
+  "other_parameters": "unchanged defaults from the pinned official public function signatures; resolve and save every effective argument before construction",
+  "parallelism": {
+    "max_parallel_piles": 1,
+    "max_processors": 8,
+    "memory_gb": 16
+  },
+  "outputs": {
+    "native_X": "official weighted geometric-mean gene fractions on construction genes",
+    "full_gene_raw_sum_X": "int64 sum of original counts for each assigned metacell across all input genes",
+    "outlier_code": -1,
+    "eligible_for_oca": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "input_cells": 3000,
+  "input_genes": 4000,
+  "construction_genes": 3964,
+  "mean_usable_umis_per_cell": 6343.47,
+  "depth_rule_active": true,
+  "target_metacell_umis": 152244,
+  "target_metacell_size": 24,
+  "metacells": 175,
+  "unassigned_cells": 26,
+  "unassigned_fraction": 0.008666666666666666,
+  "cells_per_metacell_median": 17.0,
+  "cells_per_metacell_min": 12,
+  "cells_per_metacell_max": 27,
+  "metacells_with_label_purity_ge_0.8": "175/175",
+  "checks": {
+    "every_cell_in_at_most_one_metacell": true,
+    "per_gene_conservation_assigned_plus_outliers_equals_input": true,
+    "exported_counts_are_integers": true,
+    "full_gene_axis_kept": true,
+    "mt_and_zero_genes_excluded_from_construction_only": 36
+  }
+}

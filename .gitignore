@@ -1,0 +1,11 @@
+examples/output*/
+repositories/
+pipeline/**/tmp/
+pipeline/**/cache/
+pipeline/**/validation/
+pipeline/**/runs/
+pipeline/**/inputs/
+__pycache__/
+*.pyc
+*.h5ad
+pipeline/**/validation.previous.*/

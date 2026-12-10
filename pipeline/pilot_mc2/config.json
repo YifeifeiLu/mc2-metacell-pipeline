@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "purpose": "GSE157827 technical MC2 pilot; not an age-matched disease comparison or final OCA release",
+  "study": "GSE157827",
+  "package": "metacells",
+  "package_version": "0.9.5",
+  "source_commit": "5139dabe2538d5b13104779e0a5c2ef27d56006a",
+  "baseline_id": "native48cells_160000umis_seed42",
+  "donors": {
+    "AD1": {"sample_ID": "GSM4775561", "disease": "Alzheimer's disease", "GEO_diagnosis": "AD", "expected_cells": 5577},
+    "AD4": {"sample_ID": "GSM4775563", "disease": "Alzheimer's disease", "GEO_diagnosis": "AD", "expected_cells": 5642},
+    "NC3": {"sample_ID": "GSM4775573", "disease": "Healthy", "GEO_diagnosis": "healthy control", "expected_cells": 5961},
+    "NC15": {"sample_ID": "GSM4775578", "disease": "Healthy", "GEO_diagnosis": "healthy control", "expected_cells": 7899}
+  },
+  "counts_input": "layers/counts",
+  "cell_order": "lexicographic source path, then original zero-based row index; preserve source cell_ID",
+  "boundaries": {"dataset_id": "GSE157827", "subregion": "Prefrontal cortex", "region": "Cerebral cortex", "seq_method": "snRNA-seq", "seq_tech": "10X", "suspension_type": "nucleus"},
+  "preprocessing": {
+    "official_function": "metacells.pl.exclude_genes then metacells.pl.extract_clean_data",
+    "exclude_genes_kwargs": {"bursty_max_sampled_cells": null, "properly_sampled_min_gene_total": 1, "excluded_gene_patterns": ["MT-.*"], "random_seed": 42},
+    "cell_filters": "none; selected donors have no existing predicted_doublet=True cells; fail if this changes",
+    "lateral_genes": [],
+    "noisy_genes": [],
+    "additional_blacklists": [],
+    "feature_genes": "native per-pile selection; no global HVG override; no annotation constraints",
+    "cell_umis": "official default None: sum across clean construction genes; full-gene counts retained separately"
+  },
+  "construction_kwargs": {"target_metacell_size": 48, "target_metacell_umis": 160000, "min_metacell_size": 12, "must_complete_cover": false, "quick_and_dirty": false, "random_seed": 42},
+  "collection_kwargs": {"metacell_geo_mean": true, "random_seed": 42},
+  "other_parameters": "unchanged defaults from the pinned official public function signatures; resolve and save every effective argument before construction",
+  "parallelism": {"max_parallel_piles": 1, "max_processors": 8, "memory_gb": 64},
+  "reference_labels": {
+    "source_column": "cell_type",
+    "provenance": "source-delivered Siletti-like annotation; not established as original-author or biological truth",
+    "invalid_labels_casefold": ["", "na", "nan", "none", "unknown", "unclassified", "unannoted", "unannotated", "ambiguous", "doublet", "miscellaneous", "splatter"],
+    "invalid_label_contains_casefold": ["doublet", "ambiguous", "unknown"],
+    "purity_threshold_inclusive": 0.8,
+    "purity_denominator": "all members; invalid labels and flagged doublets cannot be the dominant valid type"
+  },
+  "outputs": {"native_X": "official weighted geometric-mean gene fractions on construction genes", "full_gene_raw_sum_X": "int64 sum of original counts for each assigned metacell across all input genes", "outlier_code": -1, "eligible_for_oca": false},
+  "limitations": ["Local-to-GEO full count lineage is not reconstructed; structural/count checks establish only the selected local input contract.", "No manual lateral/noisy genes are invented for this technical baseline; biological gene policy needs later review.", "No extra cell QC thresholds, disease inference, plots, DE, or mcRigor evaluation in this task."]
+}
